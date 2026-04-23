@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  finance-guru:
+    build: .
+    image: finance-guru:latest
+    container_name: finance-guru
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/input:/data/input
+      - ./data/output:/data/output
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-openai/gpt-4o-mini}
+      - PRIVACY_MODE=${PRIVACY_MODE:-true}
+      - TZ=Europe/Berlin
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Finance Guru - AI-powered financial analyst for your bank transactions">
+    <title>Finance Guru — AI Financial Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Finance Guru</span>
+                        <span class="logo-subtitle">AI Financial Analyst</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-items">
+                <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="upload" id="nav-upload">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span>Upload</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports" id="nav-reports">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    <span>Reports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="scan-status-mini" id="scan-status-mini" style="display:none;">
+                    <div class="scan-progress-mini">
+                        <div class="scan-progress-bar-mini" id="scan-progress-mini"></div>
+                    </div>
+                    <span class="scan-status-text-mini" id="scan-status-text-mini">Scanning...</span>
+                </div>
+                <button class="scan-btn" id="btn-scan">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <span>Start Scan</span>
+                </button>
+                <div class="api-status" id="api-status">
+                    <div class="status-dot"></div>
+                    <span>Checking API...</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Dashboard View -->
+            <div class="view active" id="view-dashboard">
+                <div class="view-header">
+                    <h1>Dashboard</h1>
+                    <p class="view-subtitle">Your financial overview at a glance</p>
+                </div>
+
+                <div class="stats-grid" id="stats-grid">
+                    <div class="stat-card stat-income">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Income</span>
+                            <span class="stat-value" id="stat-income">—</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-expenses">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Expenses</span>
+                            <span class="stat-value" id="stat-expenses">—</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-net">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Net</span>
+                            <span class="stat-value" id="stat-net">—</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-count">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Reports</span>
+                            <span class="stat-value" id="stat-reports">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h2>Expenses by Category</h2>
+                        </div>
+                        <div class="card-body chart-container">
+                            <canvas id="chart-categories"></canvas>
+                            <div class="chart-empty" id="chart-empty">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
+                                <p>No data available yet</p>
+                                <span>Upload a CSV file and start a scan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card insights-card">
+                        <div class="card-header">
+                            <h2>AI Recommendations</h2>
+                        </div>
+                        <div class="card-body" id="insights-container">
+                            <div class="empty-state-small">
+                                <p>No recommendations available</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recent-reports-card">
+                        <div class="card-header">
+                            <h2>Recent Reports</h2>
+                        </div>
+                        <div class="card-body" id="recent-reports">
+                            <div class="empty-state-small">
+                                <p>No reports available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload View -->
+            <div class="view" id="view-upload">
+                <div class="view-header">
+                    <h1>Upload Files</h1>
+                    <p class="view-subtitle">Upload your bank CSV files for analysis</p>
+                </div>
+
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Drop files here</h3>
+                    <p>or click to select</p>
+                    <span class="upload-hint">Supported: CSV files (Sparkasse, DKB, Revolut, etc.)</span>
+                    <input type="file" id="file-input" accept=".csv" multiple hidden>
+                </div>
+
+                <div class="upload-progress" id="upload-progress" style="display:none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="upload-progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="upload-progress-text">Uploading...</span>
+                </div>
+
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <h2>Files in Input Folder</h2>
+                        <button class="btn btn-sm btn-ghost" id="btn-refresh-files">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="card-body" id="file-list">
+                        <div class="empty-state-small">
+                            <p>No files available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div class="view" id="view-reports">
+                <div class="view-header">
+                    <h1>Reports</h1>
+                    <p class="view-subtitle">All generated financial analyses</p>
+                </div>
+                <div id="reports-list" class="reports-grid">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        <h3>No reports available</h3>
+                        <p>Upload CSV files and start a scan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Detail View -->
+            <div class="view" id="view-report-detail">
+                <div class="view-header">
+                    <button class="btn btn-ghost btn-back" id="btn-back-reports">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back
+                    </button>
+                    <h1 id="report-detail-title">Report</h1>
+                    <p class="view-subtitle" id="report-detail-subtitle"></p>
+                </div>
+                <div id="report-detail-content"></div>
+            </div>
+
+            <!-- Scan Overlay -->
+            <div class="scan-overlay" id="scan-overlay" style="display:none;">
+                <div class="scan-modal">
+                    <div class="scan-spinner"></div>
+                    <h2 id="scan-modal-title">Analysis in progress...</h2>
+                    <p id="scan-modal-message">Starting scan...</p>
+                    <div class="progress-bar scan-progress-bar">
+                        <div class="progress-fill" id="scan-progress-fill"></div>
+                    </div>
+                    <span class="scan-file" id="scan-current-file"></span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
